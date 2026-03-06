@@ -120,6 +120,12 @@ h3 {
     align-items: center;
     z-index: 100;
     mix-blend-mode: difference;
+    transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nav--hidden {
+    transform: translateY(-100%);
+    pointer-events: none;
 }
 
 .nav-logo {
@@ -184,6 +190,9 @@ h3 {
     display: inline-block;
     overflow: hidden;
     vertical-align: top;
+    /* Extra space so descenders (g, y, p) aren't clipped */
+    padding-bottom: 0.15em;
+    margin-bottom: -0.15em;
 }
 
 .line {
@@ -287,13 +296,38 @@ h3 {
     letter-spacing: -0.02em;
 }
 
+/* Makes entire HMS section a link */
+.hms-section-link {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+}
+
+.hms-cta-hint {
+    display: inline-block;
+    margin-top: 2rem;
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    transition: color 0.3s, transform 0.3s;
+}
+
+.hms-section-link:hover .hms-cta-hint {
+    color: var(--text-main);
+    transform: translateX(6px);
+}
+
+.hms-section-link:hover .hms-visual {
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
 .hms-visual {
     height: 60vh;
     border-radius: 30px;
     background: linear-gradient(135deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.01));
     border: 1px solid var(--border);
     position: relative;
-    overflow: hidden;
+    /* overflow:hidden was clipping the glass-orb sphere — removed */
+    overflow: visible;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -359,17 +393,38 @@ h3 {
 }
 
 @media (max-width: 768px) {
-    .hero-title {
-        font-size: 3rem;
+
+    /* Hero: push content below the fixed nav so it doesn't overlap */
+    .hero {
+        padding-top: 7rem;
+        align-items: flex-start;
     }
 
+    .hero-title {
+        font-size: clamp(2.4rem, 10vw, 3rem);
+    }
+
+    /* Nav: hide links on mobile, keep logo + CTA visible */
+    .nav-links {
+        display: none;
+    }
+
+    /* HMS section */
     .hms-container {
         grid-template-columns: 1fr;
         gap: 3rem;
     }
 
-    .nav-links {
-        display: none;
+    /* Footer: stack copyright and links vertically */
+    .footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1.25rem;
+    }
+
+    .footer-links {
+        flex-wrap: wrap;
+        gap: 1rem;
     }
 
     .cursor {

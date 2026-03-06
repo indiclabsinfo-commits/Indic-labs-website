@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HMS Flagship | INDIC LABS</title>
+  <meta name="description" content="Reimagining hospital management with an AI-first, agentic approach. Predictive allocation, intelligent queueing, and truly autonomous administration.">
+  <!-- Premium Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/@studio-freight/lenis@1.0.34/dist/lenis.min.js"></script>
+  <link rel="stylesheet" href="css/style.css?v=3">
+  <link rel="stylesheet" href="css/hms.css">
+</head>
+
+<body class="loading">
+  <div class="noise"></div>
+  <div class="cursor"></div>
+
+  <!-- Navigation -->
+  <nav class="nav">
+    <a href="index.html" class="nav-logo">INDIC LABS</a>
+    <div class="nav-links">
+      <a href="index.html#services">Services</a>
+      <a href="hms.html" class="nav-active">Flagship</a>
+      <a href="index.html#research">Research</a>
+    </div>
+    <div class="nav-cta">
+      <a href="index.html#contact" class="btn btn-outline">Let's Talk</a>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hms-hero">
+    <div class="hms-hero-bg">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+    </div>
+    <div class="hms-hero-content">
+      <span class="hms-label line-wrap"><span class="line">Flagship Product</span></span>
+      <h1 class="hms-hero-title">
+        <span class="line-wrap"><span class="line">Hospital</span></span>
+        <span class="line-wrap"><span class="line">Management</span></span>
+        <span class="line-wrap"><span class="line hms-accent">System.</span></span>
+      </h1>
+      <p class="hms-hero-sub line-wrap"><span class="line">Reimagining hospital management with an AI-first,<br>agentic approach. Predictive, intelligent, autonomous.</span></p>
+      <div class="hms-hero-actions line-wrap">
+        <a href="#features" class="btn btn-primary line">Explore Features</a>
+        <a href="index.html#contact" class="btn btn-outline line">Request Demo</a>
+      </div>
+    </div>
+    <div class="hms-hero-visual">
+      <div class="hms-card-stack">
+        <div class="hms-card hms-card--main">
+          <div class="hms-card-header">
+            <span class="hms-card-dot hms-dot-green"></span>
+            <span class="hms-card-title">Patient Flow · Live</span>
+          </div>
+          <div class="hms-stat-row">
+            <div class="hms-stat">
+              <span class="hms-stat-num" data-target="94">0</span><span class="hms-stat-unit">%</span>
+              <span class="hms-stat-label">Bed Utilization</span>
+            </div>
+            <div class="hms-stat">
+              <span class="hms-stat-num" data-target="12">0</span><span class="hms-stat-unit">min</span>
+              <span class="hms-stat-label">Avg Wait Time</span>
+            </div>
+            <div class="hms-stat">
+              <span class="hms-stat-num" data-target="99">0</span><span class="hms-stat-unit">%</span>
+              <span class="hms-stat-label">Uptime SLA</span>
+            </div>
+          </div>
+          <div class="hms-bar-chart">
+            <div class="hms-bar" style="height:40%"></div>
+            <div class="hms-bar" style="height:65%"></div>
+            <div class="hms-bar" style="height:80%"></div>
+            <div class="hms-bar" style="height:55%"></div>
+            <div class="hms-bar" style="height:90%"></div>
+            <div class="hms-bar" style="height:70%"></div>
+            <div class="hms-bar hms-bar-active" style="height:94%"></div>
+          </div>
+        </div>
+        <div class="hms-card hms-card--float hms-card--float-1">
+          <span class="hms-tag hms-tag--green">AI Agent Active</span>
+          <p>Queue optimized — OR 3 freed 8 min early</p>
+        </div>
+        <div class="hms-card hms-card--float hms-card--float-2">
+          <span class="hms-tag hms-tag--blue">Predictive</span>
+          <p>High admission surge forecast: +34 patients in 2h</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section id="features" class="section hms-features">
+    <div class="container">
+      <h2 class="section-title">Core Modules</h2>
+      <div class="hms-features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">⚡</div>
+          <h3>Autonomous Scheduling</h3>
+          <p>AI agents autonomously manage OR, ICU, and ward schedules — adapting in real-time to cancellations, emergencies, and staff availability.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🧠</div>
+          <h3>Predictive Allocation</h3>
+          <p>Forecasts patient surges, resource bottlenecks, and supply needs up to 48 hours in advance using time-series models trained on your data.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🔄</div>
+          <h3>Intelligent Queueing</h3>
+          <p>Dynamic triage and queue management that factors in acuity, staff load, and room availability — reducing wait times by up to 60%.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">📊</div>
+          <h3>Live Command Center</h3>
+          <p>A unified real-time dashboard giving administrators complete visibility across all departments, beds, staff, and active agents.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🔐</div>
+          <h3>Compliance & Audit</h3>
+          <p>Full audit trail with role-based access, HIPAA-ready data handling, and automated regulatory reporting baked in from day one.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🔗</div>
+          <h3>EHR Integration</h3>
+          <p>Plug-and-play connectors for Epic, Cerner, and HL7 FHIR APIs — no rip-and-replace. Works alongside your existing stack.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats Banner -->
+  <section class="hms-stats-banner">
+    <div class="container">
+      <div class="stats-row">
+        <div class="stat-block">
+          <span class="stat-big">60<span class="stat-symbol">%</span></span>
+          <span class="stat-desc">Reduction in patient wait times</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-block">
+          <span class="stat-big">3<span class="stat-symbol">×</span></span>
+          <span class="stat-desc">Faster bed turnover cycle</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-block">
+          <span class="stat-big">99<span class="stat-symbol">%</span></span>
+          <span class="stat-desc">Uptime SLA guaranteed</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-block">
+          <span class="stat-big">48<span class="stat-symbol">h</span></span>
+          <span class="stat-desc">Ahead predictive forecasting</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section class="section hms-how">
+    <div class="container">
+      <h2 class="section-title">How It Works</h2>
+      <div class="hms-steps">
+        <div class="hms-step">
+          <span class="hms-step-num">01</span>
+          <h3>Connect</h3>
+          <p>Integrate with your existing EHR, IoT sensors, and scheduling systems via our zero-disruption API layer.</p>
+        </div>
+        <div class="hms-step-arrow">→</div>
+        <div class="hms-step">
+          <span class="hms-step-num">02</span>
+          <h3>Learn</h3>
+          <p>Our models fine-tune on your historical data — understanding your hospital's unique patient and operational patterns.</p>
+        </div>
+        <div class="hms-step-arrow">→</div>
+        <div class="hms-step">
+          <span class="hms-step-num">03</span>
+          <h3>Act</h3>
+          <p>Autonomous agents start optimizing in real-time — scheduling, reallocating, alerting, and reporting without manual input.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="hms-cta">
+    <div class="container">
+      <div class="hms-cta-inner">
+        <h2>Ready to transform<br>your hospital?</h2>
+        <p>Join the waitlist and get early access to the HMS platform.</p>
+        <a href="index.html#contact" class="btn btn-primary">Request Early Access</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-logo">INDIC LABS.</div>
+      <div class="footer-bottom">
+        <span>© 2026. All rights reserved.</span>
+        <div class="footer-links">
+          <a href="#">Privacy</a>
+          <a href="#">Terms</a>
+          <a href="index.html#contact">Contact</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/hms.js"></script>
+</body>
+
+</html>

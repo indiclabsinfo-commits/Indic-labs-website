@@ -1,0 +1,473 @@
+/* css/hms.css — HMS Flagship Page Styles */
+
+/* ── Nav active state ──────────────────────────────── */
+.nav-active {
+    opacity: 1 !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+    padding-bottom: 2px;
+}
+
+/* ── HMS Hero ──────────────────────────────────────── */
+.hms-hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 4rem;
+    padding: 0 4vw;
+    padding-top: 8rem;
+    position: relative;
+    /* overflow: hidden removed — it clips the floating cards */
+    overflow: visible;
+}
+
+.hms-hero-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.15;
+}
+
+.orb-1 {
+    width: 50vw;
+    height: 50vw;
+    top: -10%;
+    left: -10%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.3) 0%, transparent 70%);
+    animation: orb-drift 15s ease-in-out infinite alternate;
+}
+
+.orb-2 {
+    width: 40vw;
+    height: 40vw;
+    bottom: -10%;
+    right: 5%;
+    background: radial-gradient(circle, rgba(180, 180, 255, 0.3) 0%, transparent 70%);
+    animation: orb-drift 18s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes orb-drift {
+    from {
+        transform: translate(0, 0) scale(1);
+    }
+
+    to {
+        transform: translate(30px, -40px) scale(1.1);
+    }
+}
+
+.hms-hero-content {
+    position: relative;
+    z-index: 2;
+}
+
+.hms-label {
+    display: inline-block;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.6);
+    margin-bottom: 1.5rem;
+}
+
+.hms-hero-title {
+    font-size: clamp(3.5rem, 7vw, 6.5rem);
+    font-weight: 600;
+    letter-spacing: -0.04em;
+    line-height: 1.0;
+    margin-bottom: 2rem;
+    color: #fff;
+}
+
+.hms-accent {
+    background: linear-gradient(90deg, #fff 0%, rgba(255, 255, 255, 0.4) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.hms-hero-sub {
+    font-size: clamp(1rem, 1.5vw, 1.25rem);
+    color: var(--text-muted);
+    line-height: 1.6;
+    margin-bottom: 3rem;
+    max-width: 500px;
+}
+
+.hms-hero-actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+/* ── Hero Visual / Card Stack ─────────────────────── */
+.hms-hero-visual {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 420px;
+}
+
+.hms-card-stack {
+    position: relative;
+    width: 100%;
+    max-width: 420px;
+}
+
+.hms-card {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 1.75rem;
+    backdrop-filter: blur(16px);
+}
+
+.hms-card--main {
+    position: relative;
+    z-index: 3;
+}
+
+.hms-card--float {
+    position: absolute;
+    z-index: 4;
+    padding: 1rem 1.25rem;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    min-width: 220px;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5);
+    animation: float-card 6s ease-in-out infinite alternate;
+}
+
+.hms-card--float p {
+    margin-top: 0.5rem;
+    line-height: 1.4;
+}
+
+.hms-card--float-1 {
+    bottom: -30px;
+    left: -60px;
+    animation-delay: 0s;
+}
+
+.hms-card--float-2 {
+    top: -30px;
+    right: -50px;
+    animation-delay: -3s;
+}
+
+@keyframes float-card {
+    from {
+        transform: translateY(0);
+    }
+
+    to {
+        transform: translateY(-10px);
+    }
+}
+
+.hms-card-header {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 1.5rem;
+}
+
+.hms-card-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    animation: pulse-dot 2s ease-in-out infinite;
+}
+
+.hms-dot-green {
+    background: #4ade80;
+    box-shadow: 0 0 8px #4ade80;
+}
+
+@keyframes pulse-dot {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.4;
+    }
+}
+
+.hms-card-title {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    letter-spacing: 0.05em;
+}
+
+.hms-tag {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 100px;
+    margin-bottom: 0.5rem;
+}
+
+.hms-tag--green {
+    background: rgba(74, 222, 128, 0.15);
+    color: #4ade80;
+    border: 1px solid rgba(74, 222, 128, 0.3);
+}
+
+.hms-tag--blue {
+    background: rgba(99, 179, 237, 0.15);
+    color: #63b3ed;
+    border: 1px solid rgba(99, 179, 237, 0.3);
+}
+
+.hms-stat-row {
+    display: flex;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.hms-stat {
+    display: flex;
+    flex-direction: column;
+}
+
+.hms-stat-num {
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    color: #fff;
+}
+
+.hms-stat-unit {
+    font-size: 1rem;
+    color: var(--text-muted);
+}
+
+.hms-stat-label {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    margin-top: 0.2rem;
+}
+
+.hms-bar-chart {
+    display: flex;
+    align-items: flex-end;
+    gap: 6px;
+    height: 60px;
+}
+
+.hms-bar {
+    flex: 1;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 4px 4px 0 0;
+    transition: height 1s ease;
+}
+
+.hms-bar-active {
+    background: rgba(255, 255, 255, 0.7);
+}
+
+/* ── Features ─────────────────────────────────────── */
+.hms-features {
+    background: transparent;
+}
+
+.hms-features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 2px;
+}
+
+.feature-card {
+    padding: 2.5rem;
+    border: 1px solid var(--border);
+    transition: background var(--transition), border-color var(--transition);
+}
+
+.feature-card:hover {
+    background: rgba(255, 255, 255, 0.03);
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+.feature-icon {
+    font-size: 1.75rem;
+    margin-bottom: 1.25rem;
+}
+
+.feature-card h3 {
+    font-size: 1.3rem;
+    font-weight: 500;
+    margin-bottom: 0.75rem;
+}
+
+.feature-card p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+/* ── Stats Banner ─────────────────────────────────── */
+.hms-stats-banner {
+    padding: 6rem 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+}
+
+.stats-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    flex-wrap: wrap;
+}
+
+.stat-block {
+    flex: 1;
+    min-width: 180px;
+    text-align: center;
+    padding: 1rem 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.stat-big {
+    font-size: clamp(3rem, 6vw, 5rem);
+    font-weight: 700;
+    letter-spacing: -0.05em;
+    color: #fff;
+    line-height: 1;
+    margin-bottom: 0.75rem;
+}
+
+.stat-symbol {
+    font-size: 0.6em;
+    color: var(--text-muted);
+}
+
+.stat-desc {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    max-width: 160px;
+    line-height: 1.4;
+}
+
+.stat-divider {
+    width: 1px;
+    height: 80px;
+    background: var(--border);
+}
+
+/* ── How It Works ─────────────────────────────────── */
+.hms-steps {
+    display: flex;
+    align-items: flex-start;
+    gap: 2rem;
+    flex-wrap: wrap;
+}
+
+.hms-step {
+    flex: 1;
+    min-width: 220px;
+}
+
+.hms-step-num {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    letter-spacing: 0.1em;
+    margin-bottom: 1.25rem;
+}
+
+.hms-step h3 {
+    font-size: 1.75rem;
+    font-weight: 500;
+    margin-bottom: 0.75rem;
+}
+
+.hms-step p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+.hms-step-arrow {
+    font-size: 2rem;
+    color: rgba(255, 255, 255, 0.2);
+    margin-top: 2.5rem;
+    flex-shrink: 0;
+}
+
+/* ── CTA ──────────────────────────────────────────── */
+.hms-cta {
+    padding: 10rem 0;
+}
+
+.hms-cta-inner {
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.hms-cta-inner h2 {
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 600;
+    letter-spacing: -0.04em;
+    margin-bottom: 1.5rem;
+    line-height: 1.1;
+}
+
+.hms-cta-inner p {
+    color: var(--text-muted);
+    font-size: 1.1rem;
+    margin-bottom: 2.5rem;
+}
+
+/* ── Responsive ───────────────────────────────────── */
+@media (max-width: 900px) {
+    .hms-hero {
+        grid-template-columns: 1fr;
+        padding-top: 10rem;
+    }
+
+    .hms-card--float-1 {
+        left: 0;
+    }
+
+    .hms-card--float-2 {
+        right: 0;
+    }
+
+    .stat-divider {
+        display: none;
+    }
+
+    .stat-block {
+        min-width: 140px;
+    }
+
+    .hms-step-arrow {
+        display: none;
+    }
+}
+
+@media (max-width: 768px) {
+    .hms-features-grid {
+        grid-template-columns: 1fr;
+    }
+}

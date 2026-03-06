@@ -25,6 +25,20 @@ document.addEventListener('DOMContentLoaded', () => {
     // Update ScrollTrigger on Lenis scroll
     lenis.on('scroll', ScrollTrigger.update);
 
+    // 1b. Hide nav on scroll down, show on scroll up
+    const nav = document.querySelector('.nav');
+    let lastScrollY = 0;
+
+    lenis.on('scroll', ({ scroll }) => {
+        const currentScrollY = scroll;
+        if (currentScrollY > lastScrollY && currentScrollY > 80) {
+            nav.classList.add('nav--hidden');
+        } else {
+            nav.classList.remove('nav--hidden');
+        }
+        lastScrollY = currentScrollY;
+    });
+
     gsap.ticker.add((time) => {
         lenis.raf(time * 1000);
     });
@@ -51,7 +65,9 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // 3. Hero Initial Animation
-    const heroTl = gsap.timeline();
+    const heroTl = gsap.timeline({
+        onComplete: () => gsap.set('.nav', { clearProps: 'transform,opacity' })
+    });
 
     // Prevent flash of unstyled content
     document.body.classList.remove('loading');
